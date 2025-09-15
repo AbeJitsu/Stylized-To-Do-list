@@ -1,0 +1,131 @@
+/* Stylized To-Do List CSS */
+/* Color scheme: Dark blue main, Light gray background, Cherry red accent */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #f5f5f5; /* Light gray background */
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #1e3a5f; /* Dark blue for main text */
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+}
+
+h1 {
+    text-align: center;
+    color: #1e3a5f; /* Dark blue */
+    margin-bottom: 30px;
+    font-size: 2.5em;
+    font-weight: bold;
+}
+
+.todo-list {
+    list-style: none;
+    padding: 0;
+}
+
+.todo-list > li {
+    background-color: #f9f9f9;
+    margin-bottom: 15px;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid #1e3a5f; /* Dark blue accent */
+    transition: transform 0.2s ease;
+}
+
+.todo-list > li:hover {
+    transform: translateX(5px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.todo-list input[type="checkbox"] {
+    margin-right: 12px;
+    transform: scale(1.2);
+    accent-color: #dc143c; /* Cherry red */
+}
+
+.todo-list label {
+    font-size: 1.1em;
+    font-weight: 500;
+    color: #1e3a5f; /* Dark blue */
+    cursor: pointer;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.sub-item {
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+    margin-left: 25px;
+}
+
+.sub-item li {
+    padding: 8px 0;
+}
+
+/* Link styling - all required states */
+.sub-item-link {
+    color: #1e3a5f; /* Dark blue - default state */
+    text-decoration: none; /* Remove default underline */
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+/* Hover state */
+.sub-item-link:hover {
+    color: #dc143c; /* Cherry red */
+    background-color: rgba(220, 20, 60, 0.1);
+    transform: translateX(3px);
+}
+
+/* Focus state - colored outline */
+.sub-item-link:focus {
+    outline: 2px solid #dc143c; /* Cherry red outline */
+    outline-offset: 2px;
+    color: #dc143c; /* Cherry red */
+}
+
+/* Active state - when clicked */
+.sub-item-link:active {
+    color: #b91c1c; /* Darker cherry red */
+    background-color: rgba(220, 20, 60, 0.2);
+    transform: scale(0.98);
+}
+
+/* Visited state */
+.sub-item-link:visited {
+    color: #4a5568; /* Darker gray for visited links */
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    .container {
+        margin: 10px;
+        padding: 20px;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+    
+    .todo-list > li {
+        padding: 15px;
+    }
+}
